@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JET UK — Campaign Performance Report | MTD June 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6600;
+    --orange-light: #FF8533;
+    --orange-pale: #FFF3EB;
+    --bg: #F7F8FA;
+    --white: #FFFFFF;
+    --border: #E4E7ED;
+    --text: #1A1F2E;
+    --muted: #6B7280;
+    --green: #059669;
+    --green-bg: #ECFDF5;
+    --green-border: #A7F3D0;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --amber-border: #FDE68A;
+    --blue: #1D4ED8;
+    --blue-bg: #EFF6FF;
+    --blue-border: #BFDBFE;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; }
+
+  /* ── HEADER ── */
+  .header { background: var(--text); color: white; padding: 0; }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .logo-area { display: flex; align-items: center; gap: 16px; }
+  .jet-badge { background: var(--orange); color: white; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; padding: 7px 16px; letter-spacing: -0.3px; border-radius: 4px; }
+  .header-titles h1 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.2; }
+  .header-titles p { color: #9CA3AF; font-size: 13px; margin-top: 3px; }
+  .header-meta { text-align: right; }
+  .header-meta .date { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; color: var(--orange); }
+  .header-meta .period { color: #9CA3AF; font-size: 12px; margin-top: 2px; }
+  .header-stripe { height: 3px; background: linear-gradient(90deg, var(--orange), #FF9A50); }
+
+  /* ── BODY ── */
+  .body { max-width: 1100px; margin: 0 auto; padding: 36px 40px 60px; }
+
+  /* ── SUMMARY INTRO ── */
+  .intro-box { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 24px 28px; margin-bottom: 32px; box-shadow: var(--shadow); }
+  .intro-box p { color: #374151; font-size: 14px; line-height: 1.75; }
+  .intro-box strong { color: var(--text); }
+
+  /* ── KPI ROW ── */
+  .kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 32px; }
+  .kpi { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: var(--shadow); }
+  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 8px; }
+  .kpi-value { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 5px; }
+  .kpi.orange { border-top: 3px solid var(--orange); }
+  .kpi.green { border-top: 3px solid var(--green); }
+  .kpi.red { border-top: 3px solid var(--red); }
+  .kpi.blue { border-top: 3px solid var(--blue); }
+  .kpi.amber { border-top: 3px solid var(--amber); }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 36px; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .section-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .section-title .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-orange { background: var(--orange); }
+  .dot-red { background: var(--red); }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: var(--amber); }
+  .dot-blue { background: var(--blue); }
+
+  /* ── TABLES ── */
+  .tbl-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: #F9FAFB; }
+  th { padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid #F3F4F6; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #FAFAFA; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 500; }
+
+  .pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .pill-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .pill-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+  .pill-grey { background: #F3F4F6; color: var(--muted); border: 1px solid #E5E7EB; }
+
+  .cpa-cell { font-weight: 600; }
+  .cpa-good { color: var(--green); }
+  .cpa-mid { color: var(--amber); }
+  .cpa-bad { color: var(--red); }
+
+  /* ── VERSION GRID ── */
+  .version-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .title-block { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+  .title-block-header { padding: 14px 16px; background: var(--text); color: white; display: flex; align-items: center; justify-content: space-between; }
+  .title-block-header .name { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; }
+  .title-block-header .total-cpa { font-size: 12px; color: #9CA3AF; }
+  .ver-row { display: grid; grid-template-columns: 48px 1fr 70px 60px 80px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #F3F4F6; gap: 8px; }
+  .ver-row:last-child { border-bottom: none; }
+  .ver-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-align: center; }
+  .v0 { background: #EEF2FF; color: #4F46E5; }
+  .v1 { background: #F0FDF4; color: #16A34A; }
+  .v2 { background: #FFF7ED; color: #EA580C; }
+  .v3 { background: #FDF2F8; color: #9D174D; }
+  .ver-bar-wrap { position: relative; }
+  .ver-bar { height: 6px; border-radius: 3px; background: #F3F4F6; overflow: hidden; }
+  .ver-bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+  .ver-applies { font-size: 12px; font-weight: 600; color: var(--text); text-align: center; }
+  .ver-spend { font-size: 11px; color: var(--muted); }
+  .ver-cpa { font-size: 12px; font-weight: 700; text-align: right; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+
+  /* ── ALERT BOXES ── */
+  .alert { border-radius: 8px; padding: 18px 20px; margin-bottom: 20px; display: flex; gap: 14px; }
+  .alert-red { background: var(--red-bg); border: 1px solid var(--red-border); }
+  .alert-amber { background: var(--amber-bg); border: 1px solid var(--amber-border); }
+  .alert-green { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .alert-blue { background: var(--blue-bg); border: 1px solid var(--blue-border); }
+  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .alert-body .title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .alert-red .title { color: var(--red); }
+  .alert-amber .title { color: var(--amber); }
+  .alert-green .title { color: var(--green); }
+  .alert-blue .title { color: var(--blue); }
+  .alert-body p { font-size: 13px; color: #374151; line-height: 1.6; }
+  .alert-body ul { margin-top: 6px; padding-left: 16px; }
+  .alert-body ul li { font-size: 13px; color: #374151; line-height: 1.7; }
+
+  /* ── PUBLISHER CARDS ── */
+  .pub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .pub-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px; box-shadow: var(--shadow); }
+  .pub-card .pub-name { font-weight: 600; font-size: 12px; line-height: 1.3; margin-bottom: 10px; min-height: 32px; }
+  .pub-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pub-stat { }
+  .pub-stat .val { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; }
+  .pub-stat .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .pub-status { margin-top: 10px; }
+  .pub-card.dim { opacity: 0.55; }
+
+  /* ── RECOMMENDATIONS ── */
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rec-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: var(--shadow); }
+  .rec-card .rec-title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .rec-card ul { padding-left: 16px; }
+  .rec-card ul li { font-size: 13px; color: #374151; line-height: 1.75; }
+  .rec-card ul li strong { color: var(--text); }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--text); color: #6B7280; font-size: 12px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  @media (max-width: 900px) {
+    .kpi-row { grid-template-columns: repeat(3, 1fr); }
+    .version-grid { grid-template-columns: 1fr 1fr; }
+    .pub-grid { grid-template-columns: repeat(2, 1fr); }
+    .rec-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="jet-badge">JET</div>
+      <div class="header-titles">
+        <h1>Just Eat Takeaway — UK Campaign Performance</h1>
+        <p>Joveo Campaign Intelligence Report · Job-Level Analysis</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="date">MTD June 2026</div>
+      <div class="period">Data through 9 Jun 2026 · UK Only</div>
+    </div>
+  </div>
+  <div class="header-stripe"></div>
+</div>
+
+<div class="body">
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    <p>This report covers <strong>MTD June 2026 (1–9 Jun)</strong> performance across all 6 active job titles in the UK. Total spend stands at <strong>£8,064</strong> generating <strong>379 applies</strong> (including organic Indeed) at a blended CPA of <strong>£21.27</strong> on paid spend. Key findings this week: <strong>Part-Time Courier (Flexible Shifts) V1 and V3</strong> remain the strongest performing versions; <strong>Delivery Rider – Scooter V3</strong> and <strong>Weekend Delivery Rider V2/V3</strong> are critically over-CPA and require immediate action; and <strong>Melton-Mowbray</strong> continues to be a systemic underperformer across multiple titles and sources.</p>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi orange">
+      <div class="kpi-label">Total Spend</div>
+      <div class="kpi-value">£8,064</div>
+      <div class="kpi-sub">MTD Jun 2026 · UK</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">Total Clicks</div>
+      <div class="kpi-value">20,780</div>
+      <div class="kpi-sub">Avg CPC £0.39 (paid)</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Total Applies</div>
+      <div class="kpi-value">379</div>
+      <div class="kpi-sub">Incl. 188 organic Indeed</div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-label">Blended CPA</div>
+      <div class="kpi-value">£21.27</div>
+      <div class="kpi-sub">Paid spend ÷ paid applies</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Active Titles</div>
+      <div class="kpi-value">6</div>
+      <div class="kpi-sub">25+ active locations</div>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="section">
+    <div class="section-title"><span class="dot dot-red"></span>Priority Actions</div>
+    <div class="section-sub">Issues requiring immediate attention before the next billing cycle</div>
+
+    <div class="alert alert-red">
+      <div class="alert-icon">🚨</div>
+      <div class="alert-body">
+        <div class="title">Pause Immediately — Critical CPA Breaches</div>
+        <ul>
+          <li><strong>Weekend Delivery Rider · Winchester · V3</strong> — £250.70 CPA (1 apply on £250.70 spend). Zero ROI, spending into dead clicks.</li>
+          <li><strong>Weekend Delivery Rider · Melton-Mowbray · V2</strong> — £182.86 CPA (2 applies on £365.72 spend). Highest absolute waste in the account.</li>
+          <li><strong>Delivery Rider – Scooter · V3 (all cities)</strong> — £220.86 blended CPA. Only 2 applies from £441.71 spend. V3 of this title is broken.</li>
+          <li><strong>Part-Time Courier · Melton-Mowbray · V0 + V3</strong> — £136.82 and £54.61 CPA respectively. Combined £191 spend for 2 applies.</li>
+          <li><strong>Part-Time Courier · Canvey-Island · V3</strong> — £117.35 CPA. Consistent underperformer; V1/V2 convert much better here.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert alert-amber">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-body">
+        <div class="title">Publisher Outliers — Budget Review Required</div>
+        <ul>
+          <li><strong>Indeed Yoke EU Universal</strong> — Spending £4,659 (58% of total budget) but delivering only 70 paid applies at a CPA of <strong>£66.55</strong>. Worst offenders: Weekend Delivery Rider (£166.58 CPA), Delivery Rider – Scooter (£111.34 CPA). Bid caps need immediate lowering across these titles.</li>
+          <li><strong>Talent CPC Euro CM API</strong> — £1,807 spend, 34 applies at £53.13 CPA. Specific problem areas: Delivery Rider – Scooter (£57.20 CPA) and Part-Time Courier (£53.19 CPA). Review placement targeting.</li>
+          <li><strong>Reed CPC</strong> — £49.97 spend with zero applies this period. Recommend pausing until performance data is available.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert alert-green">
+      <div class="alert-icon">✅</div>
+      <div class="alert-body">
+        <div class="title">Strong Performers — Maintain or Increase Budget</div>
+        <ul>
+          <li><strong>Part-Time Courier (Flexible Shifts) V1 &amp; V3</strong> — best-performing versions at £12.36 and £13.98 CPA respectively. Highest apply volume in the account (31 and 35 applies).</li>
+          <li><strong>Delivery Rider – Bike V1</strong> — £11.72 CPA, strongest version for this title. Consider shifting budget from V3 (£38.23 CPA) into V1.</li>
+          <li><strong>CV Library CPA</strong> — £14.79 CPA across 26 applies. Most cost-efficient paid publisher in the mix. Recommend budget increase.</li>
+          <li><strong>WomenForHire CPA</strong> — £15.17 CPA across 12 applies. Consistent performer; consider expanding to more locations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERSION GRID -->
+  <div class="section">
+    <div class="section-title"><span class="dot dot-orange"></span>Version Performance by Job Title</div>
+    <div class="section-sub">V0 = base/unversioned listing · V1/V2/V3 = A/B variants. Colour = CPA band: green &lt;£20 · amber £20–£40 · red &gt;£40</div>
+
+    <div class="version-grid">
+
+      <!-- Courier -->
+      <div class="title-block">
+        <div class="title-block-header">
+          <span class="name">Courier</span>
+          <span class="total-cpa">72 applies · avg £18.73 CPA</span>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v3">V3</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:37%; background:#059669"></div></div><div class="ver-spend">£280 · 741 clicks</div></div>
+          <div class="ver-applies">19</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£14.76</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v0">V0</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:44%; background:#059669"></div></div><div class="ver-spend">£531 · 881 clicks</div></div>
+          <div class="ver-applies">30</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£17.71</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v2">V2</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:56%; background:#D97706"></div></div><div class="ver-spend">£405 · 553 clicks</div></div>
+          <div class="ver-applies">18</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£22.50</div>
+        </div>
+        <div class="ver-row" style="background:#FEF2F2">
+          <span class="ver-badge v1">V1</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:86%; background:#DC2626"></div></div><div class="ver-spend">£172 · 583 clicks</div></div>
+          <div class="ver-applies">5</div>
+          <div></div>
+          <div class="ver-cpa cpa-bad">£34.43</div>
+        </div>
+      </div>
+
+      <!-- Delivery Rider Bike -->
+      <div class="title-block">
+        <div class="title-block-header">
+          <span class="name">Delivery Rider — Bike</span>
+          <span class="total-cpa">60 applies · avg £21.18 CPA</span>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v1">V1</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:29%; background:#059669"></div></div><div class="ver-spend">£141 · 638 clicks</div></div>
+          <div class="ver-applies">12</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£11.72</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v0">V0</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:36%; background:#059669"></div></div><div class="ver-spend">£271 · 702 clicks</div></div>
+          <div class="ver-applies">19</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£14.28</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v2">V2</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:44%; background:#D97706"></div></div><div class="ver-spend">£210 · 519 clicks</div></div>
+          <div class="ver-applies">12</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£17.47</div>
+        </div>
+        <div class="ver-row" style="background:#FEF2F2">
+          <span class="ver-badge v3">V3</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:96%; background:#DC2626"></div></div><div class="ver-spend">£650 · 1,309 clicks</div></div>
+          <div class="ver-applies">17</div>
+          <div></div>
+          <div class="ver-cpa cpa-bad">£38.23 ⚠</div>
+        </div>
+      </div>
+
+      <!-- Delivery Rider Car -->
+      <div class="title-block">
+        <div class="title-block-header">
+          <span class="name">Delivery Rider — Car</span>
+          <span class="total-cpa">65 applies · avg £20.97 CPA</span>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v1">V1</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:38%; background:#059669"></div></div><div class="ver-spend">£350 · 807 clicks</div></div>
+          <div class="ver-applies">23</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£15.20</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v3">V3</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:50%; background:#D97706"></div></div><div class="ver-spend">£282 · 614 clicks</div></div>
+          <div class="ver-applies">14</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£20.13</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v0">V0</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:50%; background:#D97706"></div></div><div class="ver-spend">£379 · 958 clicks</div></div>
+          <div class="ver-applies">19</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£19.95</div>
+        </div>
+        <div class="ver-row" style="background:#FEF2F2">
+          <span class="ver-badge v2">V2</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:78%; background:#DC2626"></div></div><div class="ver-spend">£282 · 588 clicks</div></div>
+          <div class="ver-applies">9</div>
+          <div></div>
+          <div class="ver-cpa cpa-bad">£31.35 ⚠</div>
+        </div>
+      </div>
+
+      <!-- Delivery Rider Scooter -->
+      <div class="title-block">
+        <div class="title-block-header">
+          <span class="name">Delivery Rider — Scooter</span>
+          <span class="total-cpa">25 applies · avg £35.62 CPA</span>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v2">V2</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:39%; background:#059669"></div></div><div class="ver-spend">£109 · 547 clicks</div></div>
+          <div class="ver-applies">7</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£15.61</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v0">V0</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:45%; background:#D97706"></div></div><div class="ver-spend">£180 · 798 clicks</div></div>
+          <div class="ver-applies">10</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£17.97</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v1">V1</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:63%; background:#D97706"></div></div><div class="ver-spend">£150 · 617 clicks</div></div>
+          <div class="ver-applies">6</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£25.04</div>
+        </div>
+        <div class="ver-row" style="background:#FEF2F2">
+          <span class="ver-badge v3">V3</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:100%; background:#DC2626"></div></div><div class="ver-spend">£442 · 1,151 clicks</div></div>
+          <div class="ver-applies">2</div>
+          <div></div>
+          <div class="ver-cpa cpa-bad">£220.86 🚨</div>
+        </div>
+      </div>
+
+      <!-- Part-Time Courier -->
+      <div class="title-block">
+        <div class="title-block-header">
+          <span class="name">Part-Time Courier (Flexible)</span>
+          <span class="total-cpa">111 applies · avg £15.07 CPA</span>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v1">V1</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:31%; background:#059669"></div></div><div class="ver-spend">£383 · 1,261 clicks</div></div>
+          <div class="ver-applies">31</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£12.36 ⭐</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v3">V3</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:35%; background:#059669"></div></div><div class="ver-spend">£489 · 1,292 clicks</div></div>
+          <div class="ver-applies">35</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£13.98 ⭐</div>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v2">V2</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:36%; background:#059669"></div></div><div class="ver-spend">£342 · 1,020 clicks</div></div>
+          <div class="ver-applies">24</div>
+          <div></div>
+          <div class="ver-cpa cpa-good">£14.26</div>
+        </div>
+        <div class="ver-row" style="background:#FFFBEB">
+          <span class="ver-badge v0">V0</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:55%; background:#D97706"></div></div><div class="ver-spend">£458 · 1,645 clicks</div></div>
+          <div class="ver-applies">21</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£21.80</div>
+        </div>
+      </div>
+
+      <!-- Weekend Delivery Rider -->
+      <div class="title-block">
+        <div class="title-block-header">
+          <span class="name">Weekend Delivery Rider</span>
+          <span class="total-cpa">46 applies · avg £34.39 CPA</span>
+        </div>
+        <div class="ver-row">
+          <span class="ver-badge v0">V0</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:43%; background:#D97706"></div></div><div class="ver-spend">£260 · 747 clicks</div></div>
+          <div class="ver-applies">15</div>
+          <div></div>
+          <div class="ver-cpa cpa-mid">£17.35</div>
+        </div>
+        <div class="ver-row" style="background:#FEF2F2">
+          <span class="ver-badge v1">V1</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:79%; background:#DC2626"></div></div><div class="ver-spend">£253 · 583 clicks</div></div>
+          <div class="ver-applies">8</div>
+          <div></div>
+          <div class="ver-cpa cpa-bad">£31.65 ⚠</div>
+        </div>
+        <div class="ver-row" style="background:#FEF2F2">
+          <span class="ver-badge v2">V2</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:100%; background:#DC2626"></div></div><div class="ver-spend">£585 · 1,394 clicks</div></div>
+          <div class="ver-applies">13</div>
+          <div></div>
+          <div class="ver-cpa cpa-bad">£44.97 🚨</div>
+        </div>
+        <div class="ver-row" style="background:#FEF2F2">
+          <span class="ver-badge v3">V3</span>
+          <div class="ver-bar-wrap"><div class="ver-bar"><div class="ver-bar-fill" style="width:100%; background:#DC2626"></div></div><div class="ver-spend">£460 · 832 clicks</div></div>
+          <div class="ver-applies">10</div>
+          <div></div>
+          <div class="ver-cpa cpa-bad">£45.95 🚨</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PUBLISHER PERFORMANCE -->
+  <div class="section">
+    <div class="section-title"><span class="dot dot-blue"></span>Publisher Performance</div>
+    <div class="section-sub">CPA calculated on paid spend only. Indeed Universal delivers organic applies at £0 cost.</div>
+
+    <div class="pub-grid">
+      <div class="pub-card" style="border-top: 3px solid var(--green);">
+        <div class="pub-name">Indeed Universal USD</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val" style="color:var(--green)">188</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val">£0</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-green">Organic — Best Value</span></div>
+      </div>
+
+      <div class="pub-card" style="border-top: 3px solid var(--green);">
+        <div class="pub-name">CV Library CPA Euro</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val">26</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val" style="color:var(--green)">£14.79</div><div class="lbl">CPA</div></div>
+          <div class="pub-stat"><div class="val">£384</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-green">✓ Efficient CPA Model</span></div>
+      </div>
+
+      <div class="pub-card" style="border-top: 3px solid var(--green);">
+        <div class="pub-name">WomenForHire CPA Eur</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val">12</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val" style="color:var(--green)">£15.17</div><div class="lbl">CPA</div></div>
+          <div class="pub-stat"><div class="val">£182</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-green">✓ Strong Niche Channel</span></div>
+      </div>
+
+      <div class="pub-card" style="border-top: 3px solid var(--green);">
+        <div class="pub-name">Jobmesh CPC EUR Indv</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val">2</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val" style="color:var(--green)">£14.40</div><div class="lbl">CPA</div></div>
+          <div class="pub-stat"><div class="val">£29</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-blue">Monitor — Low Volume</span></div>
+      </div>
+
+      <div class="pub-card" style="border-top: 3px solid var(--amber);">
+        <div class="pub-name">Jooble CPC EURO Indv</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val">47</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val" style="color:var(--amber)">£20.28</div><div class="lbl">CPA</div></div>
+          <div class="pub-stat"><div class="val">£953</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-amber">Monitor — Review by Title</span></div>
+      </div>
+
+      <div class="pub-card" style="border-top: 3px solid var(--red);">
+        <div class="pub-name">Talent CPC Euro CM API</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val">34</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val" style="color:var(--red)">£53.13</div><div class="lbl">CPA</div></div>
+          <div class="pub-stat"><div class="val">£1,807</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-red">⚠ High CPA — Cap Bids</span></div>
+      </div>
+
+      <div class="pub-card" style="border-top: 3px solid var(--red);">
+        <div class="pub-name">Indeed Yoke EU Universal</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val">70</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val" style="color:var(--red)">£66.55</div><div class="lbl">CPA</div></div>
+          <div class="pub-stat"><div class="val">£4,659</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-red">🚨 58% of Budget · 3× CPA Target</span></div>
+      </div>
+
+      <div class="pub-card dim" style="border-top: 3px solid #E5E7EB;">
+        <div class="pub-name">Reed CPC + Others (5)</div>
+        <div class="pub-stats">
+          <div class="pub-stat"><div class="val">0</div><div class="lbl">Applies</div></div>
+          <div class="pub-stat"><div class="val">£50</div><div class="lbl">Spend</div></div>
+        </div>
+        <div class="pub-status"><span class="pill pill-grey">Zero Conversions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE TABLE -->
+  <div class="two-col">
+    <div class="section" style="margin-bottom:0">
+      <div class="section-title"><span class="dot dot-red"></span>Pause Candidates — By Location</div>
+      <div class="section-sub">High CPA req IDs that should be stopped or paused this week</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>City</th><th>Ver</th><th>Spend</th><th>Applies</th><th>CPA</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Weekend Delivery Rider</td><td>Winchester</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">£250.70</td><td class="num">1</td><td class="cpa-cell cpa-bad">£250.70</td><td><span class="pill pill-red">Pause</span></td></tr>
+            <tr><td>Weekend Delivery Rider</td><td>Melton-Mowbray</td><td><span class="ver-badge v2" style="font-size:11px">V2</span></td><td class="num">£365.72</td><td class="num">2</td><td class="cpa-cell cpa-bad">£182.86</td><td><span class="pill pill-red">Pause</span></td></tr>
+            <tr><td>Part-Time Courier</td><td>Melton-Mowbray</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td class="num">£136.82</td><td class="num">1</td><td class="cpa-cell cpa-bad">£136.82</td><td><span class="pill pill-red">Pause</span></td></tr>
+            <tr><td>Part-Time Courier</td><td>Canvey-Island</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">£117.35</td><td class="num">1</td><td class="cpa-cell cpa-bad">£117.35</td><td><span class="pill pill-red">Pause</span></td></tr>
+            <tr><td>Delivery Rider – Bike</td><td>Melton-Mowbray</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">£279.59</td><td class="num">3</td><td class="cpa-cell cpa-bad">£93.20</td><td><span class="pill pill-red">Pause</span></td></tr>
+            <tr><td>Delivery Rider – Car</td><td>Melton-Mowbray</td><td><span class="ver-badge v2" style="font-size:11px">V2</span></td><td class="num">£83.40</td><td class="num">1</td><td class="cpa-cell cpa-bad">£83.40</td><td><span class="pill pill-red">Pause</span></td></tr>
+            <tr><td>Part-Time Courier</td><td>Melton-Mowbray</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">£54.61</td><td class="num">1</td><td class="cpa-cell cpa-bad">£54.61</td><td><span class="pill pill-red">Pause</span></td></tr>
+            <tr><td>Delivery Rider – Car</td><td>Melton-Mowbray</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td class="num">£62.91</td><td class="num">1</td><td class="cpa-cell cpa-bad">£62.91</td><td><span class="pill pill-amber">Review</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BEST PERFORMERS TABLE -->
+    <div class="section" style="margin-bottom:0">
+      <div class="section-title"><span class="dot dot-green"></span>Top Performing Req IDs</div>
+      <div class="section-sub">Min 2 applies · CPA under £15 · Sorted by efficiency</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>City</th><th>Ver</th><th>Applies</th><th>CPA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Delivery Rider – Bike</td><td>East Kilbride</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£0.24</td></tr>
+            <tr><td>Weekend Delivery Rider</td><td>Ilkeston</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£0.33</td></tr>
+            <tr><td>Part-Time Courier</td><td>Sleaford</td><td><span class="ver-badge v1" style="font-size:11px">V1</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£1.28</td></tr>
+            <tr><td>Courier</td><td>Catterick</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£1.91</td></tr>
+            <tr><td>Delivery Rider – Bike</td><td>Maldon</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£1.94</td></tr>
+            <tr><td>Delivery Rider – Car</td><td>Raunds</td><td><span class="ver-badge v1" style="font-size:11px">V1</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£2.81</td></tr>
+            <tr><td>Courier</td><td>Maldon</td><td><span class="ver-badge v2" style="font-size:11px">V2</span></td><td class="num">3</td><td class="cpa-cell cpa-good">£3.21</td></tr>
+            <tr><td>Delivery Rider – Car</td><td>East Kilbride</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£3.41</td></tr>
+            <tr><td>Part-Time Courier</td><td>Maldon</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£3.47</td></tr>
+            <tr><td>Part-Time Courier</td><td>Ilkeston</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£3.66</td></tr>
+            <tr><td>Part-Time Courier</td><td>East Kilbride</td><td><span class="ver-badge v1" style="font-size:11px">V1</span></td><td class="num">2</td><td class="cpa-cell cpa-good">£3.90</td></tr>
+            <tr><td>Part-Time Courier</td><td>Sandbach</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td class="num">3</td><td class="cpa-cell cpa-good">£4.16</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZERO APPLIES DRAIN -->
+  <div class="section" style="margin-top: 20px;">
+    <div class="section-title"><span class="dot dot-amber"></span>Zero-Apply Budget Drain — Source & Location Outliers</div>
+    <div class="section-sub">Spend &gt; £30 with 0 conversions. These are pure waste and should be paused or bid-capped immediately.</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Title</th><th>City</th><th>Ver</th><th>Publisher</th><th>Spend</th><th>Clicks</th><th>Applies</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#FEF2F2"><td>Delivery Rider – Scooter</td><td>Melton-Mowbray</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td>Talent CPC Euro</td><td class="num">£270.21</td><td class="num">722</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr style="background:#FEF2F2"><td>Delivery Rider – Bike</td><td>Winchester</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td>Indeed Yoke</td><td class="num">£235.36</td><td class="num">18</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr style="background:#FEF2F2"><td>Part-Time Courier</td><td>Melton-Mowbray</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td>Talent CPC Euro</td><td class="num">£121.28</td><td class="num">322</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr style="background:#FFFBEB"><td>Part-Time Courier</td><td>Melton-Mowbray</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td>Indeed Yoke</td><td class="num">£52.58</td><td class="num">62</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr style="background:#FFFBEB"><td>Delivery Rider – Car</td><td>Melton-Mowbray</td><td><span class="ver-badge v2" style="font-size:11px">V2</span></td><td>Talent CPC Euro</td><td class="num">£50.05</td><td class="num">126</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr><td>Courier</td><td>Winchester</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td>Indeed Yoke</td><td class="num">£47.42</td><td class="num">27</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr><td>Delivery Rider – Car</td><td>Spennymoor</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td>Indeed Yoke</td><td class="num">£44.82</td><td class="num">44</td><td class="num">0</td><td><span class="pill pill-amber">Review</span></td></tr>
+          <tr><td>Courier</td><td>Winchester</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td>Indeed Yoke</td><td class="num">£43.60</td><td class="num">29</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr><td>Weekend Delivery Rider</td><td>Winchester</td><td><span class="ver-badge v1" style="font-size:11px">V1</span></td><td>Indeed Yoke</td><td class="num">£45.22</td><td class="num">21</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr><td>Delivery Rider – Car</td><td>Melton-Mowbray</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td>Indeed Yoke</td><td class="num">£37.51</td><td class="num">37</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr><td>Weekend Delivery Rider</td><td>Spennymoor</td><td><span class="ver-badge v2" style="font-size:11px">V2</span></td><td>Indeed Yoke</td><td class="num">£37.24</td><td class="num">30</td><td class="num">0</td><td><span class="pill pill-amber">Review</span></td></tr>
+          <tr><td>Delivery Rider – Scooter</td><td>Newhaven</td><td><span class="ver-badge v3" style="font-size:11px">V3</span></td><td>Indeed Yoke</td><td class="num">£39.45</td><td class="num">10</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+          <tr><td>Delivery Rider – Car</td><td>Canvey-Island</td><td><span class="ver-badge v0" style="font-size:11px">V0</span></td><td>Talent CPC Euro</td><td class="num">£36.00</td><td class="num">163</td><td class="num">0</td><td><span class="pill pill-amber">Review</span></td></tr>
+          <tr><td>Courier</td><td>Winchester</td><td><span class="ver-badge v2" style="font-size:11px">V2</span></td><td>Indeed Yoke</td><td class="num">£31.02</td><td class="num">16</td><td class="num">0</td><td><span class="pill pill-red">Pause</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+  <div class="section">
+    <div class="section-title"><span class="dot dot-orange"></span>Recommendations Summary</div>
+    <div class="section-sub">Structured action list for this week</div>
+    <div class="rec-grid">
+      <div class="rec-card">
+        <div class="rec-title" style="color:var(--red)">🚨 Pause Immediately</div>
+        <ul>
+          <li>All <strong>Delivery Rider – Scooter V3</strong> reqs across all cities — CPA £220+, near zero conversion rate</li>
+          <li><strong>Weekend Delivery Rider V2 &amp; V3</strong> — both versions running at ~£45 CPA; V0 at £17.35 is acceptable, keep that only</li>
+          <li>All active reqs in <strong>Melton-Mowbray</strong> with spend &gt;£50 and 0–1 applies — systemic location failure</li>
+          <li><strong>Delivery Rider – Bike V3 in Winchester</strong> — £235 spent, zero applies on Indeed Yoke</li>
+          <li><strong>Courier Winchester V0, V2, V3</strong> on Indeed Yoke — combined £122 spend, 0 applies</li>
+        </ul>
+      </div>
+      <div class="rec-card">
+        <div class="rec-title" style="color:var(--amber)">⚠️ Review &amp; Optimise</div>
+        <ul>
+          <li><strong>Indeed Yoke EU Universal</strong> — reduce daily/weekly budget caps per title. Prioritise Part-Time Courier (best CPA £44) and pause Weekend Delivery Rider (£166 CPA) entirely on this source</li>
+          <li><strong>Talent CPC Euro</strong> — lower bid caps on Scooter and Part-Time Courier; they're driving volume but not conversions</li>
+          <li><strong>Courier V1</strong> — £34.43 CPA is 2× V3. Consider pausing V1 and reallocating budget to V3</li>
+          <li><strong>Delivery Rider – Car V2</strong> — £31.35 CPA vs V1 at £15.20. Shift spend from V2 → V1</li>
+        </ul>
+      </div>
+      <div class="rec-card">
+        <div class="rec-title" style="color:var(--green)">✅ Scale &amp; Invest</div>
+        <ul>
+          <li><strong>Part-Time Courier V1 &amp; V3</strong> — most efficient title+version in account at ~£13 CPA. Increase budget where possible</li>
+          <li><strong>CV Library CPA Euro</strong> — £14.79 CPA, 26 applies. Expand to more locations and titles</li>
+          <li><strong>WomenForHire CPA</strong> — consistent £15 CPA; test on additional cities like Spennymoor and Mansfield</li>
+          <li><strong>Delivery Rider – Bike V1</strong> — £11.72 CPA, shift budget from V3 into V1 for this title</li>
+          <li><strong>Delivery Rider – Car V1</strong> — £15.20 CPA; best version for this title, prioritise over V2</li>
+        </ul>
+      </div>
+      <div class="rec-card">
+        <div class="rec-title" style="color:var(--blue)">📍 Location Intelligence</div>
+        <ul>
+          <li><strong>Melton-Mowbray is a structural problem</strong> — high spend, poor conversion across Scooter, Bike, Car, Weekend Rider and Part-Time Courier. Recommend pausing all paid sources here and reviewing job visibility / apply flow</li>
+          <li><strong>Winchester</strong> — problematic on Indeed Yoke specifically. CPA-based sources (CV Library, organic Indeed) convert fine here; CPC sources do not</li>
+          <li><strong>East Kilbride, Ilkeston, Maldon, Catterick</strong> — consistently strong sub-£5 CPAs. Ensure these locations have sufficient budget and aren't being throttled</li>
+          <li><strong>Spennymoor &amp; Mansfield</strong> — high click volume but conversion patchy. Test CV Library expansion here</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <span>Just Eat Takeaway · UK Campaign Intelligence · MTD June 2026 (1–9 Jun)</span>
+    <span>Prepared by Joveo · Data: JET_Courier_UK_jobs_Jun_26.xlsx · Confidential</span>
+  </div>
+</div>
+
+</body>
+</html>
